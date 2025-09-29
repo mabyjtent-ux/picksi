@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giỏ hàng</title>
+</head>
+<body>
+  <h2>🛒 Giỏ hàng của bạn</h2>
+  <div id="cart"></div>
+  <button onclick="checkout()">Thanh toán</button>
+
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartDiv = document.getElementById("cart");
+
+      if (cart.length === 0) {
+        cartDiv.innerHTML = "<p>Giỏ hàng trống</p>";
+        return;
+      }
+
+      cartDiv.innerHTML = `
+        <ul>
+          ${cart.map(item => `<li>${item.name} - $C ${item.price}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function checkout() {
+      window.location.href = "checkout.html";
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

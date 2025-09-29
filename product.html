@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Sản phẩm</title>
+</head>
+<body>
+  <h2>Váy Basic Thanh Lịch</h2>
+  <p>Giá: $C 50</p>
+  <button onclick="buyNow()">BUY NOW</button>
+
+  <script>
+    function buyNow() {
+      const product = {
+        id: 101,
+        name: "Váy Basic Thanh Lịch",
+        price: 50,
+        color: "Hồng phấn",
+        size: "Freesize <60kg",
+        condition: "Like new 90%"
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      window.location.href = "cart.html"; 
+    }
+  </script>
+</body>
+</html>
